@@ -1,0 +1,26 @@
+{
+  "sw5e-dueling-fvtt.setting.activeDuel.name": "Active Duel",
+  "sw5e-dueling-fvtt.setting.duelSignal.name": "Duel Signal",
+
+  "sw5e-dueling-fvtt.setting.defaultStrikesToWin.name": "Default strikes to win",
+  "sw5e-dueling-fvtt.setting.defaultStrikesToWin.hint": "Default number of strikes required to win a duel.",
+
+  "sw5e-dueling-fvtt.setting.choiceTimeoutSeconds.name": "Action choice timeout",
+  "sw5e-dueling-fvtt.setting.choiceTimeoutSeconds.hint": "Time limit for players to choose an action before Defend is submitted automatically. Set to Disabled to allow unlimited time.",
+  "sw5e-dueling-fvtt.setting.choiceTimeoutSeconds.disabled": "Disabled",
+  "sw5e-dueling-fvtt.setting.choiceTimeoutSeconds.30s": "30 seconds",
+  "sw5e-dueling-fvtt.setting.choiceTimeoutSeconds.60s": "60 seconds",
+  "sw5e-dueling-fvtt.setting.choiceTimeoutSeconds.120s": "120 seconds",
+
+  "sw5e-dueling-fvtt.setting.dialogPreset.name": "Duel dialog size",
+  "sw5e-dueling-fvtt.setting.dialogPreset.hint": "Controls the default size of dueling windows.",
+  "sw5e-dueling-fvtt.setting.dialogPreset.compact": "Compact",
+  "sw5e-dueling-fvtt.setting.dialogPreset.standard": "Standard",
+  "sw5e-dueling-fvtt.setting.dialogPreset.wide": "Wide",
+
+  "sw5e-dueling-fvtt.setting.showRulesTriangle.name": "Show rules triangle",
+  "sw5e-dueling-fvtt.setting.showRulesTriangle.hint": "Show the Attack/Defend/Feint advantage triangle in action dialogs.",
+
+  "sw5e-dueling-fvtt.setting.compactActionCards.name": "Compact action cards",
+  "sw5e-dueling-fvtt.setting.compactActionCards.hint": "Use shorter action cards in action dialogs."
+}

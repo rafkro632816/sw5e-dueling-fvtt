@@ -1,0 +1,126 @@
+{{#if isConfig}}
+<form class="sw5e-duel-form">
+  <fieldset>
+    <legend>Duel setup</legend>
+
+    <label class="sw5e-duel-field">
+      <span>Strikes to win</span>
+      <input type="number" name="strikesToWin" value="{{defaultStrikesToWin}}" min="1" step="1" />
+    </label>
+
+    <label class="sw5e-duel-field">
+      <span>Ties</span>
+      <select name="tiePolicy">
+        {{#each tiePolicies}}
+        <option value="{{id}}">{{label}}</option>
+        {{/each}}
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Combatants</legend>
+
+    {{#each combatants}}
+    <div class="sw5e-duel-combatant" data-combatant-index="{{@index}}">
+      <h3>{{name}}</h3>
+
+      {{#if canPlayerChooseWeapon}}
+      <label class="sw5e-duel-check sw5e-player-weapon-check">
+        <input type="checkbox" class="sw5e-player-weapon-toggle" name="combatants.{{@index}}.playerSelectWeapon" data-combatant-index="{{@index}}" />
+        <span>Player chooses weapon</span>
+      </label>
+      {{/if}}
+
+      <input type="hidden" name="combatants.{{@index}}.weaponUuid" value="" />
+
+      <label class="sw5e-duel-field sw5e-gm-weapon-field">
+        <span>Weapon</span>
+        <select class="sw5e-weapon-select" name="combatants.{{@index}}.weaponMenu" data-combatant-index="{{@index}}">
+          <option value="">Manual</option>
+          {{#each weapons}}
+          <option value="{{uuid}}" data-attack-bonus="{{attackBonus}}" data-weapon-style="{{weaponStyle}}" {{#if selected}}selected{{/if}}>
+            {{name}} (+{{attackBonus}}, {{weaponStyle}})
+          </option>
+          {{/each}}
+        </select>
+      </label>
+
+      <label class="sw5e-duel-field sw5e-gm-attack-field">
+        <span>Attack bonus</span>
+        <input type="number" name="combatants.{{@index}}.attackBonus" value="{{attackBonus}}" step="1" />
+      </label>
+
+      <label class="sw5e-duel-field sw5e-gm-style-field">
+        <span>Weapon style</span>
+        <select name="combatants.{{@index}}.weaponStyle">
+          <option value="melee" {{#if isMelee}}selected{{/if}}>Melee</option>
+          <option value="blaster" {{#if isBlaster}}selected{{/if}}>Blaster</option>
+        </select>
+      </label>
+
+      <label class="sw5e-duel-check sw5e-extra-attack-field">
+        <input type="checkbox" name="combatants.{{@index}}.extraAttack" />
+        <span>Extra Attack advantage</span>
+      </label>
+    </div>
+    {{/each}}
+  </fieldset>
+</form>
+{{/if}}
+
+{{#if isChoice}}
+<section class="sw5e-duel-choice">
+  <header>
+    <p>Round {{round}}</p>
+    <h2>{{combatant.name}} vs {{opponent.name}}</h2>
+  </header>
+
+  {{#if showRulesTriangle}}
+  <div class="sw5e-duel-triangle" aria-label="Dueling action advantage triangle">
+    <svg class="triangle-svg" viewBox="0 0 340 152" aria-hidden="true">
+      <path id="edge-attack-feint" d="M 190 53 L 255 99"></path>
+      <path id="edge-feint-defend" d="M 226 124 L 114 124"></path>
+      <path id="edge-defend-attack" d="M 85 99 L 150 53"></path>
+      <text>
+        <textPath href="#edge-attack-feint" startOffset="50%">beats</textPath>
+      </text>
+      <text>
+        <textPath href="#edge-feint-defend" startOffset="50%">beats</textPath>
+      </text>
+      <text>
+        <textPath href="#edge-defend-attack" startOffset="50%">beats</textPath>
+      </text>
+    </svg>
+    <span class="triangle-arrow attack-feint">➜</span>
+    <span class="triangle-arrow feint-defend">➜</span>
+    <span class="triangle-arrow defend-attack">➜</span>
+
+    <div class="triangle-node attack">
+      <i class="fa-solid fa-burst"></i>
+      <span>Attack</span>
+    </div>
+
+    <div class="triangle-node feint">
+      <i class="fa-solid fa-mask"></i>
+      <span>Feint</span>
+    </div>
+
+    <div class="triangle-node defend">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Defend</span>
+    </div>
+  </div>
+  {{/if}}
+
+  <div class="sw5e-duel-action-grid">
+    {{#each actions}}
+    <button type="button" class="sw5e-action-choice" data-action="{{id}}">
+      <i class="{{icon}}"></i>
+      <h3>{{label}}</h3>
+      <p>Choose {{label}}</p>
+    </button>
+    {{/each}}
+  </div>
+</section>
+{{/if}}

@@ -1,0 +1,41 @@
+{
+  "id": "sw5e-dueling-fvtt",
+  "title": "SW5e Dueling",
+  "description": "Adds cinematic dueling support for SW5e in Foundry VTT.",
+  "version": "#{VERSION}#",
+  "url": "#{URL}#",
+  "manifest": "#{MANIFEST}#",
+  "download": "#{DOWNLOAD}#",
+  "authors": [
+    {
+      "name": "Zohan",
+      "url": "https://github.com/rafkro632816",
+      "discord": "zohan_2290",
+      "flags": {}
+    },
+    {
+      "name": "Cukier",
+      "url": "https://github.com/mpowazka0311-debug",
+      "discord": "cukier_lukier",
+      "flags": {}
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "socket": true,
+  "esmodules": [
+    "scripts/dueling.js"
+  ],
+  "styles": [
+    "styles/dueling.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}

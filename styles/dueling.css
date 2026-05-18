@@ -1,0 +1,866 @@
+.sw5e-duel-form {
+  display: grid;
+  gap: 12px;
+}
+
+.sw5e-duel-dialog .window-content {
+  overflow: auto;
+}
+
+.sw5e-dialog-compact .sw5e-duel-form {
+  gap: 8px;
+}
+
+.sw5e-dialog-wide .sw5e-duel-form fieldset:last-of-type {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sw5e-duel-form fieldset {
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 6px;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px 12px;
+}
+
+.sw5e-duel-form legend {
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+.sw5e-duel-field {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 110px;
+}
+
+.sw5e-duel-field input,
+.sw5e-duel-field select {
+  width: 100%;
+}
+
+.sw5e-duel-combatant {
+  border-top: 1px solid var(--color-border-light-tertiary);
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.sw5e-duel-combatant:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.sw5e-duel-combatant h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.sw5e-duel-field .sw5e-weapon-select {
+  min-width: 0;
+}
+
+.sw5e-duel-combatant.player-chooses-weapon .sw5e-gm-weapon-field,
+.sw5e-duel-combatant.player-chooses-weapon .sw5e-gm-attack-field,
+.sw5e-duel-combatant.player-chooses-weapon .sw5e-gm-style-field,
+.sw5e-duel-combatant.player-chooses-weapon .sw5e-extra-attack-field {
+  display: none;
+}
+
+
+.sw5e-duel-check {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.sw5e-duel-choice {
+  display: grid;
+  gap: 12px;
+}
+
+.sw5e-dialog-compact .sw5e-duel-choice {
+  gap: 8px;
+}
+
+.sw5e-dialog-wide .sw5e-duel-choice {
+  gap: 14px;
+}
+
+.sw5e-duel-choice header p,
+.sw5e-duel-choice header h2 {
+  margin: 0;
+}
+
+.sw5e-duel-choice header p {
+  color: var(--color-text-light-6);
+  font-size: 0.85rem;
+}
+
+.sw5e-duel-triangle {
+  height: 152px;
+  justify-self: center;
+  margin-top: 2px;
+  position: relative;
+  width: 340px;
+}
+
+.triangle-svg {
+  inset: 0;
+  overflow: visible;
+  position: absolute;
+  z-index: 0;
+}
+
+.triangle-svg path {
+  fill: none;
+  stroke: rgba(245, 232, 204, 0.46);
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+
+.triangle-svg text {
+  fill: rgba(245, 232, 204, 0.78);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.triangle-arrow {
+  color: rgba(245, 232, 204, 0.9);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  position: absolute;
+  text-shadow: 0 1px 2px #000;
+  z-index: 1;
+}
+
+.triangle-arrow.attack-feint {
+  left: 220px;
+  top: 70px;
+  transform: rotate(35deg);
+}
+
+.triangle-arrow.feint-defend {
+  left: 166px;
+  top: 113px;
+  transform: rotate(180deg);
+}
+
+.triangle-arrow.defend-attack {
+  left: 111px;
+  top: 70px;
+  transform: rotate(-35deg);
+}
+
+.triangle-node {
+  align-items: center;
+  background: rgba(10, 10, 18, 0.88);
+  border: 1px solid rgba(245, 232, 204, 0.4);
+  border-radius: 8px;
+  color: #f5e8cc;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  min-width: 94px;
+  padding: 8px 10px;
+  position: absolute;
+  text-align: center;
+  text-shadow: 0 1px 2px #000;
+  z-index: 2;
+}
+
+.triangle-node i {
+  font-size: 1rem;
+}
+
+.triangle-node span {
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.triangle-node small {
+  display: none;
+}
+
+.triangle-node.attack {
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.triangle-node.feint {
+  bottom: 0;
+  right: 0;
+}
+
+.triangle-node.defend {
+  bottom: 0;
+  left: 0;
+}
+
+.sw5e-duel-action-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sw5e-dialog-compact .sw5e-duel-action-grid,
+.sw5e-compact-actions .sw5e-duel-action-grid {
+  gap: 6px;
+}
+
+.sw5e-dialog-compact .sw5e-duel-action-grid .sw5e-action-choice,
+.sw5e-compact-actions .sw5e-duel-action-grid .sw5e-action-choice {
+  min-height: 82px;
+  padding: 8px;
+}
+
+.sw5e-dialog-compact .sw5e-duel-action-grid i,
+.sw5e-compact-actions .sw5e-duel-action-grid i {
+  font-size: 1.1rem;
+}
+
+.sw5e-dialog-compact .sw5e-duel-action-grid h3,
+.sw5e-compact-actions .sw5e-duel-action-grid h3 {
+  font-size: 1rem;
+}
+
+.sw5e-dialog-compact .sw5e-duel-action-grid p,
+.sw5e-compact-actions .sw5e-duel-action-grid p {
+  display: none;
+}
+
+.sw5e-dialog-wide .sw5e-duel-action-grid .sw5e-action-choice {
+  min-height: 128px;
+}
+
+.sw5e-duel-overlay {
+  left: 50%;
+  max-width: min(820px, calc(100vw - 96px));
+  opacity: 1;
+  pointer-events: none;
+  position: fixed;
+  top: 96px;
+  transform: translateX(-50%);
+  transition: opacity 180ms ease, transform 180ms ease;
+  width: 64vw;
+  z-index: 70;
+}
+
+.sw5e-duel-overlay.is-hiding {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-8px);
+}
+
+.sw5e-duel-overlay-frame {
+  position: relative;
+}
+
+.sw5e-duel-overlay::after {
+  background: radial-gradient(circle, rgba(255, 44, 38, 0.52), rgba(255, 0, 0, 0.2) 42%, transparent 72%);
+  content: "";
+  inset: -18px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 140ms ease;
+  z-index: 6;
+}
+
+.sw5e-duel-overlay.is-damaged::after {
+  opacity: 1;
+}
+
+.sw5e-duel-overlay.is-left-damaged .sw5e-duelist.is-left,
+.sw5e-duel-overlay.is-right-damaged .sw5e-duelist.is-right {
+  filter: drop-shadow(0 0 16px rgba(255, 45, 38, 0.95));
+}
+
+.sw5e-duel-close {
+  align-items: center;
+  background: rgba(8, 10, 14, 0.88);
+  border: 1px solid rgba(220, 200, 150, 0.5);
+  border-radius: 6px;
+  color: #f5e8cc;
+  cursor: pointer;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  pointer-events: auto;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 28px;
+  z-index: 5;
+}
+
+.sw5e-duel-close:hover {
+  background: rgba(90, 24, 24, 0.94);
+  border-color: rgba(255, 210, 160, 0.8);
+}
+
+.sw5e-duel-overlay .sw5e-duel-arena {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 0 24px rgba(255, 190, 90, 0.12);
+}
+
+.sw5e-victory-frame {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 26%, rgba(255, 226, 130, 0.22), transparent 34%),
+    linear-gradient(180deg, rgba(14, 22, 36, 0.95), rgba(24, 26, 31, 0.98) 58%, rgba(44, 37, 32, 0.98));
+  border: 1px solid rgba(245, 232, 204, 0.42);
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 0 28px rgba(255, 210, 120, 0.16);
+  color: #f5e8cc;
+  display: grid;
+  justify-items: center;
+  min-height: 330px;
+  overflow: hidden;
+  padding: 18px;
+  position: relative;
+  text-align: center;
+}
+
+.sw5e-victory-portrait {
+  border: 2px solid rgba(255, 230, 160, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(255, 210, 120, 0.45);
+  height: 76px;
+  overflow: hidden;
+  width: 76px;
+}
+
+.sw5e-victory-portrait img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.sw5e-victory-frame h2 {
+  font-size: 1.7rem;
+  margin: 8px 0 0;
+  text-shadow: 0 2px 4px #000;
+}
+
+.sw5e-victory-frame p {
+  color: rgba(245, 232, 204, 0.76);
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.sw5e-victory-stage {
+  height: 150px;
+  position: relative;
+  width: 220px;
+}
+
+.sw5e-victory-stage .sw5e-duelist {
+  height: 100%;
+  position: absolute;
+  width: 100%;
+}
+
+.sw5e-victory-stage .sw5e-duel-portrait {
+  display: none;
+}
+
+.sw5e-victory-stage .sw5e-stickman {
+  bottom: 5px;
+}
+
+.sw5e-duel-round,
+.sw5e-duel-score {
+  background: rgba(8, 10, 14, 0.82);
+  border: 1px solid rgba(220, 200, 150, 0.34);
+  border-radius: 6px;
+  color: #f5e8cc;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  position: absolute;
+  text-shadow: 0 1px 2px #000;
+  top: 8px;
+  z-index: 4;
+}
+
+.sw5e-duel-round {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sw5e-duel-score {
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: 8px;
+  transform: translateX(-50%);
+}
+
+.sw5e-duel-arena {
+  background:
+    linear-gradient(180deg, rgba(14, 22, 36, 0.92), rgba(24, 26, 31, 0.97) 58%, rgba(44, 37, 32, 0.97)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 28px);
+  border: 1px solid rgba(220, 200, 150, 0.38);
+  border-radius: 8px;
+  box-shadow: inset 0 0 24px rgba(255, 190, 90, 0.12);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 260px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sw5e-duel-arena.is-chat {
+  height: 210px;
+  margin: 8px 0 10px;
+}
+
+.sw5e-duel-floor {
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 218, 130, 0.22), transparent),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 34px);
+  bottom: 32px;
+  height: 3px;
+  left: 10%;
+  position: absolute;
+  right: 10%;
+}
+
+.sw5e-duelist {
+  min-width: 0;
+  position: relative;
+}
+
+.sw5e-duelist::before {
+  background: radial-gradient(circle, rgba(255, 48, 36, 0.42), rgba(255, 0, 0, 0.16) 48%, transparent 72%);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 160ms ease;
+  z-index: 1;
+}
+
+.sw5e-duel-overlay.is-left-loser .sw5e-duelist.is-left::before,
+.sw5e-duel-overlay.is-right-loser .sw5e-duelist.is-right::before {
+  opacity: 1;
+}
+
+.sw5e-duel-overlay.is-left-loser .sw5e-duelist.is-left .sw5e-stickman,
+.sw5e-duel-overlay.is-right-loser .sw5e-duelist.is-right .sw5e-stickman {
+  filter: drop-shadow(0 0 14px rgba(255, 60, 42, 0.95));
+}
+
+.sw5e-duelist.is-left {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sw5e-duel-portrait {
+  align-items: center;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 42px minmax(0, 1fr);
+  left: 10px;
+  max-width: calc(100% - 20px);
+  position: absolute;
+  top: 10px;
+  z-index: 2;
+}
+
+.sw5e-duelist.is-right .sw5e-duel-portrait {
+  grid-template-columns: minmax(0, 1fr) 42px;
+  left: auto;
+  right: 10px;
+  text-align: right;
+}
+
+.sw5e-duelist.is-right .sw5e-duel-portrait img {
+  order: 2;
+}
+
+.sw5e-duel-portrait img {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  height: 42px;
+  object-fit: cover;
+  width: 42px;
+}
+
+.sw5e-duel-portrait span {
+  color: #f5e8cc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-shadow: 0 1px 2px #000;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sw5e-stickman {
+  bottom: 33px;
+  height: 138px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 136px;
+}
+
+.sw5e-duelist.is-right .sw5e-stickman {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+.sw5e-stickman span {
+  display: block;
+  position: absolute;
+}
+
+.sw5e-stickman .head {
+  background: rgba(245, 232, 204, 0.96);
+  border: 3px solid #151515;
+  border-radius: 50%;
+  height: 32px;
+  left: 52px;
+  top: 0;
+  width: 32px;
+  z-index: 3;
+}
+
+.sw5e-stickman .body,
+.sw5e-stickman .arm,
+.sw5e-stickman .leg {
+  background: #f5e8cc;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55);
+  height: 8px;
+  transform-origin: 4px 4px;
+  width: 52px;
+  z-index: 2;
+}
+
+.sw5e-stickman .body {
+  height: 58px;
+  left: 64px;
+  top: 31px;
+  transform: none;
+  width: 8px;
+}
+
+.sw5e-stickman .arm-a {
+  left: 67px;
+  top: 49px;
+  transform: rotate(-17deg);
+  width: 48px;
+}
+
+.sw5e-stickman .arm-b {
+  left: 61px;
+  opacity: 0.32;
+  top: 53px;
+  transform: rotate(118deg);
+  width: 34px;
+}
+
+.sw5e-stickman .leg-a {
+  left: 67px;
+  top: 87px;
+  transform: rotate(55deg);
+  width: 52px;
+}
+
+.sw5e-stickman .leg-b {
+  left: 67px;
+  top: 87px;
+  transform: rotate(124deg);
+  width: 52px;
+}
+
+.sw5e-stickman .blade {
+  background: linear-gradient(90deg, #fff, #9ee7ff 35%, #35a9ff);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(80, 180, 255, 0.95);
+  height: 6px;
+  left: 112px;
+  top: 34px;
+  transform: rotate(-17deg);
+  transform-origin: left center;
+  width: 66px;
+  z-index: 1;
+}
+
+.sw5e-stickman .guard {
+  display: none;
+}
+
+.sw5e-stickman .blaster,
+.sw5e-stickman .shot {
+  display: none;
+}
+
+.sw5e-stickman.weapon-blaster .blade {
+  display: none;
+}
+
+.sw5e-stickman.weapon-blaster .blaster {
+  background: linear-gradient(90deg, #151515, #3a3a3a 58%, #111);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(245, 232, 204, 0.35);
+  display: block;
+  height: 9px;
+  left: 108px;
+  top: 43px;
+  transform: rotate(-13deg);
+  transform-origin: left center;
+  width: 42px;
+  z-index: 3;
+}
+
+.sw5e-stickman.weapon-blaster .blaster::after {
+  background: #111;
+  border-radius: 2px;
+  content: "";
+  height: 15px;
+  left: 12px;
+  position: absolute;
+  top: 6px;
+  transform: rotate(22deg);
+  width: 7px;
+}
+
+.sw5e-stickman.weapon-blaster.pose-attack .shot {
+  background: linear-gradient(90deg, rgba(255, 245, 180, 0.95), rgba(255, 90, 55, 0));
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(255, 110, 70, 0.9);
+  display: block;
+  height: 7px;
+  left: 151px;
+  top: 50px;
+  transform: rotate(0deg);
+  width: 82px;
+  z-index: 1;
+}
+
+.sw5e-stickman.pose-attack .body {
+  left: 67px;
+  top: 32px;
+  transform: rotate(-8deg);
+}
+
+.sw5e-stickman.pose-attack .arm-a {
+  left: 69px;
+  top: 48px;
+  transform: rotate(-4deg);
+  width: 56px;
+}
+
+.sw5e-stickman.pose-attack .arm-b {
+  left: 61px;
+  top: 56px;
+  transform: rotate(118deg);
+  width: 32px;
+}
+
+.sw5e-stickman.pose-attack .blade {
+  left: 123px;
+  top: 48px;
+  transform: rotate(0deg);
+  width: 78px;
+}
+
+.sw5e-stickman.weapon-blaster.pose-attack .arm-a {
+  left: 68px;
+  top: 48px;
+  transform: rotate(0deg);
+  width: 58px;
+}
+
+.sw5e-stickman.weapon-blaster.pose-attack .blaster {
+  left: 122px;
+  top: 47px;
+  transform: rotate(0deg);
+  width: 45px;
+}
+
+.sw5e-stickman.pose-defend .arm-a {
+  left: 68px;
+  top: 50px;
+  transform: rotate(-78deg);
+  width: 48px;
+}
+
+.sw5e-stickman.pose-defend .arm-b {
+  left: 60px;
+  top: 55px;
+  transform: rotate(121deg);
+  width: 32px;
+}
+
+.sw5e-stickman.pose-defend .blade {
+  left: 82px;
+  top: 4px;
+  transform: rotate(88deg);
+  width: 82px;
+}
+
+.sw5e-stickman.weapon-blaster.pose-defend .arm-a {
+  left: 67px;
+  top: 52px;
+  transform: rotate(28deg);
+  width: 43px;
+}
+
+.sw5e-stickman.weapon-blaster.pose-defend .blaster {
+  left: 105px;
+  top: 63px;
+  transform: rotate(29deg);
+}
+
+.sw5e-stickman.pose-feint .body {
+  left: 64px;
+  top: 31px;
+  transform: rotate(3deg);
+}
+
+.sw5e-stickman.pose-feint .head {
+  left: 51px;
+}
+
+.sw5e-stickman.pose-feint .arm-a {
+  left: 67px;
+  top: 52px;
+  transform: rotate(12deg);
+  width: 50px;
+}
+
+.sw5e-stickman.pose-feint .arm-b {
+  left: 60px;
+  top: 55px;
+  transform: rotate(128deg);
+  width: 32px;
+}
+
+.sw5e-stickman.pose-feint .leg-a {
+  left: 67px;
+  top: 87px;
+  transform: rotate(49deg);
+  width: 52px;
+}
+
+.sw5e-stickman.pose-feint .leg-b {
+  left: 67px;
+  top: 87px;
+  transform: rotate(130deg);
+  width: 52px;
+}
+
+.sw5e-stickman.pose-feint .blade {
+  left: 114px;
+  top: 62px;
+  transform: rotate(10deg);
+  width: 68px;
+}
+
+.sw5e-stickman.pose-celebrate .body {
+  left: 64px;
+  top: 31px;
+  transform: none;
+}
+
+.sw5e-stickman.pose-celebrate .arm-a {
+  left: 67px;
+  top: 48px;
+  transform: rotate(-118deg);
+  width: 44px;
+}
+
+.sw5e-stickman.pose-celebrate .arm-b {
+  left: 67px;
+  opacity: 1;
+  top: 48px;
+  transform: rotate(-62deg);
+  width: 44px;
+}
+
+.sw5e-stickman.pose-celebrate .leg-a {
+  left: 67px;
+  top: 87px;
+  transform: rotate(62deg);
+}
+
+.sw5e-stickman.pose-celebrate .leg-b {
+  left: 67px;
+  top: 87px;
+  transform: rotate(118deg);
+}
+
+.sw5e-stickman.pose-celebrate .blade,
+.sw5e-stickman.pose-celebrate .blaster,
+.sw5e-stickman.pose-celebrate .shot {
+  display: none;
+}
+
+.sw5e-stickman.weapon-blaster.pose-feint .arm-a {
+  left: 66px;
+  top: 52px;
+  transform: rotate(15deg);
+  width: 48px;
+}
+
+.sw5e-stickman.weapon-blaster.pose-feint .blaster {
+  left: 110px;
+  top: 59px;
+  transform: rotate(15deg);
+}
+
+.sw5e-duel-action-grid .sw5e-action-choice {
+  background: rgba(10, 10, 18, 0.72);
+  border: 1px solid var(--color-border-light-tertiary);
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+  min-height: 112px;
+  padding: 10px;
+  text-align: center;
+}
+
+.sw5e-duel-action-grid .sw5e-action-choice:hover,
+.sw5e-duel-action-grid .sw5e-action-choice:focus {
+  background: rgba(255, 220, 150, 0.12);
+  border-color: rgba(255, 220, 150, 0.72);
+  box-shadow: inset 0 0 18px rgba(255, 220, 150, 0.08);
+}
+
+.sw5e-duel-action-grid i {
+  font-size: 1.4rem;
+}
+
+.sw5e-duel-action-grid h3,
+.sw5e-duel-action-grid p {
+  margin: 0;
+}
+
+.sw5e-duel-action-grid p {
+  color: var(--color-text-light-6);
+  font-size: 0.82rem;
+}
+
+.sw5e-duel-chat h2,
+.sw5e-duel-chat h3,
+.sw5e-duel-chat p {
+  margin: 0 0 6px;
+}
+
+.sw5e-duel-chat ol {
+  margin-bottom: 8px;
+  padding-left: 20px;
+}
